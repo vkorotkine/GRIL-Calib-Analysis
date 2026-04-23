@@ -1,0 +1,45 @@
+{
+    "configurations": [
+        {
+            "name": "Linux",
+            "includePath": [
+                "/opt/ros/noetic/include",
+                "/usr/include/eigen3",
+                "/usr/include/pcl-1.10",
+                "/usr/include/vtk-7.1",
+                "/usr/include/opencv4",
+                "/home/livox_ws/devel/.private/livox_ros_driver/include/",
+                "/usr/include/python3.8",
+                "/home/catkin_ws/devel/.private/gril_calib/include/gril_calib/",
+                "/home/catkin_ws/devel/.private/gril_calib/include/",
+                "catkin_ws/src/gril-calib/cpp/gril_calib", 
+                "/home/catkin_ws/src/gril-calib/cpp/**",
+                "/home/catkin_ws/src/gril-calib/cpp/gril_calib/include",
+                "/home/thirdParty/Livox-SDK/sdk_core/include/third_party/spdlog/spdlog",
+                "/usr/include",
+                "/home/catkin_ws/src/gril-calib/include",
+                "/home/catkin_ws/src/gril-calib/cpp/3rdparty"
+                // fast-lio and gril_calib have some variables that are the same
+                // so the intellisense is a pain in the neck, have to comment and uncomment
+                // depending on what youre doing. 
+                // "/home/catkin_ws/src/fast-lio/src",
+                // "/home/catkin_ws/src/fast-lio/include",
+                // "/home/catkin_ws/devel/.private/fast_lio/include/fast_lio/",
+                // "/home/catkin_ws/devel/.private/fast_lio/include/"
+            ],
+            "defines": [
+                "FMT_HEADER_ONLY=1",
+                "PCL_NO_PRECOMPILE",
+                "ROOT_DIR=\"/home/radar_ws/src/radar_mapping/cpp/radar_mapping/tests/test_data\""
+                // "TEST_DATA_DIR=\"/home/radar_ws/src/radar_mapping/cpp/radar_mapping/tests/test_data\""
+            ],
+            "compilerPath": "/usr/bin/g++",
+            "cStandard": "gnu17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "linux-gcc-x64",
+            "compilerArgs": ["-std=c++17"],
+            "configurationProvider": "ms-vscode.cmake-tools"
+        }
+    ],
+    "version": 4
+}

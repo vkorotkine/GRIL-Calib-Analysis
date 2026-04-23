@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="world_folder" default="/usr/share/gazebo-11/worlds"/>
+  <arg name="world_file" default="willowgarage.world"/>
+    <arg name="spawn_x" value="0"/>
+    <arg name="spawn_y" value="0"/>
+    <arg name="spawn_z" value="0.15"/>
+  <!-- Launch Gazebo with an empty world -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(arg world_folder)/$(arg world_file)"/>
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="gui" value="true"/>
+    <arg name="headless" value="false"/>
+    <arg name="debug" value="false"/>
+    <arg name="verbose" value="true"/>
+  </include>
+
+  <!-- Spawn the robot URDF into Gazebo -->
+  <param name="robot_description" command="cat /home/gazebo_ws/src/gazebo_sim/urdf/robot_calibration.urdf"/>
+  
+  <node name="spawn_urdf" pkg="gazebo_ros" type="spawn_model" 
+        args="-urdf -model sensor_robot -param robot_description -x $(arg spawn_x) -y $(arg spawn_y) -z $(arg spawn_z)"
+        output="screen"/>
+
+  <!-- Robot state publisher -->
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>
+
+</launch>

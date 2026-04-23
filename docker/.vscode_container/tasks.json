@@ -1,0 +1,77 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+
+        {
+            "label": "source_ros_workspace",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "source /opt/ros/noetic/setup.bash && source /home/catkin_ws/devel/setup.bash && env > /tmp/ros_env.txt"
+            ]
+        }, 
+        {
+            "label": "set_profile_release",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "cd /home/catkin_ws && catkin profile set release"
+            ]
+        },
+        {
+            "label": "set_profile_debug",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "cd /home/catkin_ws && catkin profile set debug"
+            ]
+        },
+        {
+            "label": "build_ws",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "cd /home/catkin_ws && catkin build"
+            ], 
+            "group": {
+                "kind": "build",
+            }
+        }, 
+        {
+            "label": "rosparam_load",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "rosparam load /home/catkin_ws/src/gril-calib/config/prov/insideGarage.yaml"
+            ], 
+            "group": {
+                "kind": "build",
+            }
+        },
+        {
+            "label" : "source_and_build_debug", 
+            "dependsOrder": "sequence", 
+            "dependsOn" : [
+                "set_profile_debug",
+                "build_ws",
+                "source_ros_workspace",
+                "rosparam_load"
+            ]
+        },
+        {
+            "label" : "source_and_build_release", 
+            "dependsOrder": "sequence", 
+            "dependsOn" : [
+                "set_profile_release",
+                "build_ws",
+                "source_ros_workspace",
+                "rosparam_load"
+            ], 
+        }
+    ]
+}

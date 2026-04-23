@@ -1,0 +1,98 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug Default Config",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "/home/catkin_ws/devel/.private/gril_calib/lib/gril_calib/gril_calib",
+            "args": ["_config_path:=/home/catkin_ws/src/gril-calib/config/prov/insideGarage.yaml", 
+            "_rviz:=false", "_serial_vs_subscribe:=serial",  "serial_vs_subscribe:=serial"],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [
+                {"name": "ROS_MASTER_URI", "value": "http://localhost:11311"},
+                {"name": "ROS_ROOT", "value": "/opt/ros/noetic/share/ros"},
+                {"name": "ROS_PACKAGE_PATH", "value": "/home/calibration_ws/src:/opt/ros/noetic/share"},
+                {"name": "ROS_DISTRO", "value": "noetic"},
+                {"name": "LD_LIBRARY_PATH", "value": "/home/calibration_ws/devel/lib:/opt/ros/noetic/lib"},
+                {"name": "PYTHONPATH", "value": "/home/calibration_ws/devel/lib/python3/dist-packages:/opt/ros/noetic/lib/python3/dist-packages"},
+                {"name": "PKG_CONFIG_PATH", "value": "/home/calibration_ws/devel/lib/pkgconfig:/opt/ros/noetic/lib/pkgconfig"},
+                {"name": "CMAKE_PREFIX_PATH", "value": "/home/calibration_ws/devel:/opt/ros/noetic"}
+            ],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "source_and_build_debug"
+        },
+        {
+            "name": "Debug Integration Test",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "/home/catkin_ws/devel/.private/gril_calib/lib/gril_calib/gril_calib",
+            "args": ["_config_path:=/home/catkin_ws/src/gril-calib/config/prov/insideGarage_short.yaml", 
+            "_rviz:=false", "_serial_vs_subscribe:=serial"],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [
+                {"name": "ROS_MASTER_URI", "value": "http://localhost:11311"},
+                {"name": "ROS_ROOT", "value": "/opt/ros/noetic/share/ros"},
+                {"name": "ROS_PACKAGE_PATH", "value": "/home/calibration_ws/src:/opt/ros/noetic/share"},
+                {"name": "ROS_DISTRO", "value": "noetic"},
+                {"name": "LD_LIBRARY_PATH", "value": "/home/calibration_ws/devel/lib:/opt/ros/noetic/lib"},
+                {"name": "PYTHONPATH", "value": "/home/calibration_ws/devel/lib/python3/dist-packages:/opt/ros/noetic/lib/python3/dist-packages"},
+                {"name": "PKG_CONFIG_PATH", "value": "/home/calibration_ws/devel/lib/pkgconfig:/opt/ros/noetic/lib/pkgconfig"},
+                {"name": "CMAKE_PREFIX_PATH", "value": "/home/calibration_ws/devel:/opt/ros/noetic"}
+            ],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "source_and_build_debug"
+        },
+  {
+            "name": "Release Integration Test",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "/home/catkin_ws/devel/.private/gril_calib/lib/gril_calib/gril_calib",
+            "args": ["_config_path:=/home/catkin_ws/src/gril-calib/config/prov/insideGarage_short.yaml", 
+            "_rviz:=false", "_serial_vs_subscribe:=serial"],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [
+                {"name": "ROS_MASTER_URI", "value": "http://localhost:11311"},
+                {"name": "ROS_ROOT", "value": "/opt/ros/noetic/share/ros"},
+                {"name": "ROS_PACKAGE_PATH", "value": "/home/calibration_ws/src:/opt/ros/noetic/share"},
+                {"name": "ROS_DISTRO", "value": "noetic"},
+                {"name": "LD_LIBRARY_PATH", "value": "/home/calibration_ws/devel/lib:/opt/ros/noetic/lib"},
+                {"name": "PYTHONPATH", "value": "/home/calibration_ws/devel/lib/python3/dist-packages:/opt/ros/noetic/lib/python3/dist-packages"},
+                {"name": "PKG_CONFIG_PATH", "value": "/home/calibration_ws/devel/lib/pkgconfig:/opt/ros/noetic/lib/pkgconfig"},
+                {"name": "CMAKE_PREFIX_PATH", "value": "/home/calibration_ws/devel:/opt/ros/noetic"}
+            ],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "source_and_build_release"
+        }
+    ]
+}

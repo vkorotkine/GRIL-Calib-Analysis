@@ -1,0 +1,38 @@
+services:
+  gril-calib-noetic:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    image: gril_calib_noetic
+    container_name: gril_container_noetic
+    tty: true
+    stdin_open: true
+    privileged: true
+    devices:
+      - "/dev/dri:/dev/dri"
+    environment:
+      - XDG_RUNTIME_DIR=/tmp
+      - DISPLAY=${DISPLAY}
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${HOME}/.Xauthority:/root/.Xauthority:rw
+      - ${HOME}/projects/prov_calib/gril-calib:/home/catkin_ws/src/gril-calib
+      - ${HOME}/.vscode_container/extensions:/root/.vscode-server/extensions
+      - ${HOME}/projects/datasets:/home/datasets
+      - ${HOME}/projects/prov_calib/pykalibr:/home/pykalibr
+      - ${HOME}/projects/decar_codebases/navlie:/home/navlie
+      - ${HOME}/projects/prov_calib/gril-calib/docker/.vscode_container:/home/catkin_ws/.vscode
+      - ${HOME}/projects/prov_calib/gril-calib/docker/.vscode_container:/home/.vscode
+      - ${HOME}/projects/estimation_evaluation_toolbox:/home/estimation_evaluation_toolbox
+      - ${HOME}/projects/data_generation/gazebo_sim:/home/gazebo_ws/src/gazebo_sim
+      - ${HOME}/projects/prov_calib/fast-lio:/home/catkin_ws/src/fast-lio
+
+
+
+    working_dir: /home/catkin_ws
+    # network_mode: host
+    # ipc: host
+    shm_size: 2gb
+    command: ["/bin/bash", "-c", "chmod +x /home/catkin_ws/src/gril-calib/docker/startup.sh && /home/catkin_ws/src/gril-calib/docker/startup.sh && tail -f /dev/null"]
+
