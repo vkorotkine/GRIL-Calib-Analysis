@@ -4,22 +4,42 @@ I found their work useful, but fairly difficult to analyze/debug/reuse because o
 This repo is the result of shuffling it around a bit and creating an outer Python layer to make nice tables and plots
 to understand what is going on. 
 
+The contributions are
+- An outer Python layer to be able to more easily run the code, save results, and plot tables. The original code had a play-the-bag and subscribe workflow, which makes it time-consuming and error-prone to replicate their results. We also run FAST-LIO on the resultant IMU-LiDAR calibration to see how the result changes compard to pure odometry.
+- The cpp code is refactored a bit, so that it is able to be used as a library. 
+
+Future work
+- Fuller replication of GRIL-Calib results on the other datasets used in their paper. 
+- Making the cpp code ROS-agnostic. The repository is currently tied to ROS 1. Ideally the cpp/ folder would not use ROS types at all and relegate the ROS1/ROS2 processing to the src/ executable folder.  
+
+
 ## Cloning Relevant Repositories
 To retain an editable development environment, the repositories are cloned and
 used in Docker through volumes. See the docker-compose file. 
 
 You will need the forks of 
-1. Fast-LIO. For serial bag processing and saving outputs to a given directory. 
-2. The estimation evaluation toolbox, to structure the Python tests/tables.
+- Fast-LIO. For serial bag processing and saving outputs to a given directory. 
+[Link.](https://github.com/vkorotkine/fast-lio) @be8fc82
+- Our lab's state estimation library, navlie. 
+[Link.](https://github.com/decargroup/navlie)
+- as well as of our homegrown estimation evaluation toolbox, [Link.](https://github.com/vkorotkine/estimation_evaluation_toolbox) @71506d0
+ 
+
+If you want to do the Gazebo sanity checks with data you collect yourself, you will also need
+[gazebo_sim.] (https://github.com/vkorotkine/gazebo_sim) , the small gazebo sim repository we have
+to this effect. 
+
 
 ## Obtaining the Gazebo test bag
-A sanity-check dataset is provided in Gazebo. It is uploaded to a Google Drive. If the link is broken,
+A sanity-check dataset is provided in Gazebo. It is uploaded to a [Google Drive Folder](https://drive.google.com/drive/folders/17Qcl1Psrgn7f_18LtNsLhwdNs2kJMSwr?usp=sharing). If the link is broken,
 simply use the attached URDF files/refer to the small ```gazebo_sim``` repository to collect your own. 
 
 ## Setting Up Docker Environment
-Make sure to edit the docker-compose.yml to reflect where the repositories live on your machine. 
-The datasets folder has to follow the structure 
+Make sure to edit the docker-compose.yml to reflect where the repositories live on your machine.
+I did take the liberty to hardcode some paths in the ```dataset.py``` file, 
+so the Docker environment is heavily recommended. 
 
+The datasets folder has to follow the structure 
 ```
 datasets
 ├── gazebo
@@ -55,19 +75,18 @@ catkin config --profile reldebinfo --cmake-args \
 Debug, 
 ```
 catkin config --profile debug \
-  --cmake-args -DCMAKE_BUILD_TYPE=Debug -DMP_PROC_NUM_OVERRIDE=1 
+  --cmake-args -DCMAKE_BUILD_TYPE=Debug
 ```
 
-And source the workspace, 
-```
+And catkin build and source the workspace, 
+```bash
+catkin build
 source devel/setup.bash
 ```
 
 ## Tests - Run this first!
 ### Gazebo
-Following gazebo bag os provided as sanity check. 
-This doesnt have to be perfect but it has to give sensible values. 
-
+Use the sanity-check gazebo bag, 
 ```bash
 roslaunch gril_calib gril_calibration.launch serial_vs_subscribe:=serial rviz:=false config_path:=/home/catkin_ws/src/gril-calib/config/gazebo/full_calib.yaml  # xyz="0.1 0.1 0.16" rpy="0 0 0.7854"
 ```
@@ -122,6 +141,7 @@ which should yield, in the terminal, the following tables (reformatted here for 
 | `/velodyne_points` | `gazebo_full_calib` | loam | [-0, 0, 45] | [-0.049, -0.024, 41.0] | [0.1, 0.1, 0.16] | [0.029, 0.119, 0.208] | [-0.052, 0.016, -4.03] |
 | `/velodyne_points` | `gate_01` | loam | [-0, 0, 0] | [-0.100, 0.173, 1.33] | [0.273, -0.00053, 0.18] | [0.21, 0.0872, 0.18] | [-0.098, 0.174, 1.33] |
 | `/velodyne_points` | `hall_04` | loam | [-0, 0, 0] | [-0.209, 0.0375, -0.983] | [0.273, -0.00053, 0.18] | [0.262, 0.043, 0.176] | [-0.209, 0.0358, -0.983] |
+
 
 ### Important parameters
 
