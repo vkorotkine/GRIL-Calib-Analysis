@@ -17,13 +17,12 @@ services:
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
       - ${HOME}/.Xauthority:/root/.Xauthority:rw
-      - ${HOME}/projects/prov_calib/gril-calib:/home/catkin_ws/src/gril-calib
+      - ${HOME}/projects/calibration/GRIL-Calib-Analysis:/home/catkin_ws/src/gril-calib
       - ${HOME}/.vscode_container/extensions:/root/.vscode-server/extensions
       - ${HOME}/projects/datasets:/home/datasets
-      - ${HOME}/projects/prov_calib/pykalibr:/home/pykalibr
       - ${HOME}/projects/decar_codebases/navlie:/home/navlie
-      - ${HOME}/projects/prov_calib/gril-calib/docker/.vscode_container:/home/catkin_ws/.vscode
-      - ${HOME}/projects/prov_calib/gril-calib/docker/.vscode_container:/home/.vscode
+      - ${HOME}/projects/calibration/GRIL-Calib-Analysis/docker/.vscode_container:/home/catkin_ws/.vscode
+      - ${HOME}/projects/calibration/GRIL-Calib-Analysis/docker/.vscode_container:/home/.vscode
       - ${HOME}/projects/estimation_evaluation_toolbox:/home/estimation_evaluation_toolbox
       - ${HOME}/projects/data_generation/gazebo_sim:/home/gazebo_ws/src/gazebo_sim
       - ${HOME}/projects/prov_calib/fast-lio:/home/catkin_ws/src/fast-lio
